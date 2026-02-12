@@ -1,0 +1,144 @@
+.compare-page {
+  padding: 120px 5% 60px;
+  min-height: 100vh;
+  color: var(--text-main);
+}
+
+.compare-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.compare-header h1 {
+  font-size: 2.7rem;
+  margin: 10px 0;
+  color: var(--text-main);
+}
+
+.selectors-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.compare-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+}
+
+.compare-input-wrap .input-icon {
+  position: absolute;
+  left: 15px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.compare-input {
+  width: 100%;
+  padding: 15px 20px 15px 45px;
+  border-radius: 12px;
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+  font-size: 1rem;
+  outline: none;
+}
+
+.compare-input:focus {
+  border-color: #38bdf8;
+}
+
+.compare-btn {
+  display: block;
+  margin: 0 auto 20px;
+  padding: 15px 50px;
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.compare-btn:hover:not(:disabled) {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.compare-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.compare-error {
+  color: #ef4444;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.vs-circle {
+  width: 50px;
+  height: 50px;
+  background: #38bdf8;
+  color: #0f172a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.comparison-table-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  overflow-x: auto;
+  background: #4d5a6f4d;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare-table th, .compare-table td {
+  padding: 20px;
+  border-bottom: 1px solid #334155;
+}
+
+.compare-table th {
+  color: #38bdf8;
+  font-size: 1.2rem;
+}
+
+.table-flag {
+  width: 80px;
+  border-radius: 5px;
+}
+
+.highlight {
+  color: #10b981; /* Green for higher value */
+  font-weight: bold;
+}
+
+.placeholder-info {
+  text-align: center;
+  margin-top: 100px;
+  color: #475569;
+}
+
+@media (max-width: 768px) {
+  .selectors-container { flex-direction: column; }
+  .compare-select { width: 100%; }
+}

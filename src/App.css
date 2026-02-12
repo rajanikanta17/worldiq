@@ -1,0 +1,213 @@
+/* =========================
+APP LAYOUT
+========================= */
+
+.app-wrapper{
+position: relative;
+display: flex;
+flex-direction: column;
+min-height: 100dvh;
+overflow-x: hidden;
+}
+
+/* main content pushes footer */
+.main-content{
+flex: 1;
+position: relative;
+z-index: 2;
+animation: fadeInContent 0.5s ease-in-out;
+}
+
+/* footer always above background */
+footer{
+position: relative;
+z-index: 2;
+}
+
+/* =========================
+GLOBAL BACKGROUND (Three.js)
+========================= */
+
+.global-bg{
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100dvh;
+overflow: hidden;
+z-index: 0;
+pointer-events: none;
+}
+
+/* fix react-three canvas overflow */
+.global-bg canvas{
+position: absolute;
+top: 0;
+left: 0;
+width: 100% !important;
+height: 100% !important;
+display: block;
+}
+
+/* =========================
+THEME TOGGLE (Glass Floating Button)
+========================= */
+
+.theme-toggle{
+position: fixed;
+
+/* true bottom-right on all phones */
+right: max(18px, env(safe-area-inset-right));
+bottom: calc(18px + env(safe-area-inset-bottom));
+
+z-index: 3000;
+
+width: 44px;
+height: 44px;
+border-radius: 50%;
+
+/* glass effect */
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(12px) saturate(160%);
+-webkit-backdrop-filter: blur(12px) saturate(160%);
+
+border: 1px solid rgba(255,255,255,0.25);
+color: var(--text-main);
+
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.25),
+inset 0 0 10px rgba(255,255,255,0.15);
+
+transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.theme-toggle:hover{
+transform: translateY(-3px) scale(1.05);
+box-shadow:
+0 16px 45px rgba(0,0,0,0.35),
+inset 0 0 14px rgba(255,255,255,0.25);
+}
+
+.theme-toggle:active{
+transform: scale(0.92);
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+.btn-primary{
+background: var(--gradient);
+color: var(--bg-dark);
+padding: 12px 24px;
+border: none;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.btn-primary:hover{
+transform: translateY(-2px);
+box-shadow: 0 4px 15px rgba(56,189,248,0.4);
+}
+
+/* =========================
+PAGE LOAD ANIMATIONS
+========================= */
+
+.page-load-fade{
+animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn{
+from{ opacity:0; }
+to{ opacity:1; }
+}
+
+@keyframes fadeInContent{
+from{
+opacity:0;
+transform: translateY(10px);
+}
+to{
+opacity:1;
+transform: translateY(0);
+}
+}
+
+/* =========================
+COUNTRY SEARCH AUTOCOMPLETE
+========================= */
+
+.country-search-wrapper{
+position: relative;
+width: 100%;
+}
+
+.country-search-icon{
+position: absolute;
+left: 14px;
+top: 50%;
+transform: translateY(-50%);
+color: var(--text-muted);
+pointer-events: none;
+}
+
+.country-search-input{
+width: 100%;
+padding: 12px 14px 12px 42px;
+background: var(--bg-elevated);
+border: 1px solid var(--border-soft);
+border-radius: 12px;
+color: var(--text-main);
+font-size: 0.95rem;
+outline: none;
+}
+
+.country-search-input:focus{
+border-color: var(--accent);
+}
+
+.country-suggestions{
+position: absolute;
+top: 110%;
+left: 0;
+right: 0;
+background: var(--bg-card);
+border-radius: 12px;
+border: 1px solid var(--border-soft);
+box-shadow: 0 18px 45px rgba(15,23,42,0.35);
+list-style: none;
+padding: 6px 0;
+max-height: 220px;
+overflow-y: auto;
+z-index: 40;
+}
+
+.country-suggestion-item{
+padding: 8px 14px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+cursor: pointer;
+transition: background 0.15s ease;
+}
+
+.country-suggestion-item:hover{
+background: var(--accent-soft);
+}
+
+.country-suggestion-name{
+font-size: 0.9rem;
+}
+
+.country-suggestion-region{
+font-size: 0.75rem;
+color: var(--text-muted);
+}

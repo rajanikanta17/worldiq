@@ -1,0 +1,157 @@
+.favorites-page {
+  padding: 120px 8% 60px;
+  min-height: 100vh;
+  color: var(--text-main);
+}
+
+.fav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 50px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 30px;
+}
+
+.header-text h1 {
+  font-size: 2.7rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.header-text p {
+  color: #94a3b8;
+}
+
+.planner-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #10b981;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.planner-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+/* Empty State */
+.empty-favs {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.explore-btn {
+  margin-top: 25px;
+  background: transparent;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Favorites Grid */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.fav-card {
+  background: #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #334155;
+  transition: 0.3s;
+}
+
+.fav-card:hover {
+  transform: scale(1.02);
+  border-color: #38bdf8;
+}
+
+.fav-card-img {
+  position: relative;
+  height: 180px;
+}
+
+.fav-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.fav-card:hover .remove-fav {
+  opacity: 1;
+}
+
+.fav-card-body {
+  padding: 20px;
+}
+
+.fav-card-body h3 {
+  margin-bottom: 5px;
+  font-size: 1.3rem;
+}
+
+.fav-card-body p {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.view-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #334155;
+  color: #38bdf8;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.view-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .fav-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
